@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Creature options</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:var(--font-sans);color:var(--foreground)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.btns button{font:inherit;font-size:13px;padding:6px 11px;border-radius:var(--radius);border:1px solid var(--border);background:var(--card);color:var(--foreground);cursor:pointer}
+.btns button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.btns button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+#g{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:18px 12px}
+svg{display:block;width:100%;height:190px;border-radius:var(--radius);background:#dfe6dc}
+h3{font-size:15px;margin:8px 0 2px}p{font-size:13px;line-height:1.4;margin:0;color:var(--muted-foreground)}
+.q,.n,.p{display:none}[data-s=q] .q,[data-s=n] .n,[data-s=p] .p{display:inline}
+.b{transform-box:fill-box;transform-origin:50% 100%;animation:b 3.4s ease-in-out infinite}@keyframes b{50%{transform:scale(1.02,.97)}}
+[data-s=n] .b{animation:h .8s ease-in-out infinite}@keyframes h{50%{transform:translateY(-6px)}}
+[data-s=p] .b{animation:s .35s linear infinite}@keyframes s{25%{transform:translateX(-1.5px)}75%{transform:translateX(1.5px)}}
+@media(prefers-reduced-motion:reduce){.b{animation:none!important}}
+</style></head><body><div class="btns" id="k"></div><div id="g" data-s="n"></div><script>
+const I="#22282b";
+const eyes=(a,b,y,r)=>[a,b].map((x,i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><g class="q"><path d="M${x-r} ${y}a${r} ${r} 0 0 0 ${2*r} 0z" fill="${I}"/></g><g class="n"><circle cx="${x}" cy="${y}" r="${r*.62}" fill="${I}"/><circle cx="${x+r*.2}" cy="${y-r*.25}" r="${r*.2}" fill="#fff"/></g><g class="p"><circle cx="${x}" cy="${y}" r="${r*.28}" fill="${I}"/><path d="M${x-r} ${y-r-(i?7:2)}L${x+r} ${y-r-(i?2:7)}" stroke="${I}" stroke-width="3.5" stroke-linecap="round"/></g>`).join("");
+const env=(x,y)=>`<g class="n" ><g transform="translate(${x} ${y}) rotate(-8)"><rect x="-17" y="-12" width="34" height="24" rx="3" fill="#fffaf0" stroke="${I}" stroke-width="2.5"/><path d="M-16-10L0 3L16-10" fill="none" stroke="${I}" stroke-width="2.5"/></g></g>`;
+const al=(x,y)=>`<g class="p"><path d="M${x} ${y-13}l14 25h-28z" fill="#e5483d" stroke="#e5483d" stroke-width="5" stroke-linejoin="round"/><path d="M${x} ${y-5}v8M${x} ${y+8}v.5" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>`;
+const L=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const C=[
+["Magpie","Collects news and drops it at your feet. Hoards shiny things it found in the logs.",
+ `<path d="M62 118L14 146L24 154L78 138Z" fill="#2c5a78"/>${L("M92 142v22M112 142v22M84 165h14M104 165h14","#5b5148",4)}<ellipse cx="98" cy="110" rx="42" ry="37" fill="#20262c"/><path d="M92 128q34 18 45-18q-8-14-28-6z" fill="#fff"/><path d="M58 104q24-20 46 4q-16 32-46 18z" fill="#2c5a78"/><circle cx="126" cy="70" r="27" fill="#20262c"/><path d="M150 64L178 74L150 80Z" fill="#4a4f55"/>${eyes(130,146,65,7)}${env(176,92)}${al(178,36)}`],
+["Hermit crab","Lives in a server for a shell. Hides inside when it can't reach your homelab.",
+ `${L("M70 150l-14 14M88 152l-6 13M112 152l6 13M130 150l14 14","#c9553d",7)}<rect x="28" y="50" width="88" height="96" rx="12" fill="#3d4a55"/>${[62,88,114].map(y=>`<rect x="38" y="${y}" width="68" height="18" rx="4" fill="#26303a"/><circle cx="50" cy="${y+9}" r="3.5" fill="#8fe388"/><circle cx="62" cy="${y+9}" r="3.5" fill="#f5c84c"/>`).join("")}<ellipse cx="124" cy="132" rx="38" ry="24" fill="#e8714f"/>${L("M114 114V94M136 114V94","#e8714f",6)}${eyes(114,136,88,10)}${L("M120 138q6 5 12 0",I,3)}<path d="M156 128q24-8 24-28l-10 9l-7-11q-15 14-7 30z" fill="#e8714f"/>${env(172,84)}${al(174,72)}`],
+["Octopus","One arm per job, so you see at a glance how many agents and builds are running.",
+ `${L("M72 118Q58 164 32 150M86 124Q82 170 60 164M100 126Q100 172 98 165M114 124Q118 170 140 164M128 118Q142 164 168 146","#7b5aa6",14)}<path d="M52 84C52 48 72 28 100 28S148 48 148 84C148 112 132 130 100 130S52 112 52 84Z" fill="#9673c4"/><circle cx="70" cy="56" r="5" fill="#b79add"/><circle cx="82" cy="45" r="3.5" fill="#b79add"/>${eyes(82,118,86,12)}${L("M93 108q7 6 14 0",I,3)}<rect x="18" y="128" width="22" height="16" rx="3" fill="#26303a"/><path d="M23 133l4 3-4 3" stroke="#8fe388" stroke-width="2" fill="none"/>${env(172,132)}${al(172,128)}`],
+["Owl","Night shift. Watches the backups while you sleep and gives you a morning report.",
+ `<path d="M58 62L54 26L84 44ZM142 62L146 26L116 44Z" fill="#7a5638"/><path d="M50 96C50 56 70 38 100 38S150 56 150 96 134 162 100 162 50 138 50 96Z" fill="#94693f"/><ellipse cx="100" cy="128" rx="30" ry="30" fill="#ecd9b4"/>${L("M86 118l5 5 5-5M104 118l5 5 5-5M95 134l5 5 5-5","#94693f",3)}<path d="M50 92q-14 32 10 56q10-28-10-56zM150 92q14 32-10 56q-10-28 10-56z" fill="#7a5638"/><circle cx="80" cy="78" r="21" fill="#ecd9b4"/><circle cx="120" cy="78" r="21" fill="#ecd9b4"/>${eyes(80,120,78,14)}<path d="M93 90h14l-7 13z" fill="#eda63a"/>${L("M84 163v3M92 163v3M108 163v3M116 163v3","#eda63a",6)}${env(164,130)}${al(174,70)}`],
+["Daemon","A Unix joke with horns. Mischievous, and happiest running in the background.",
+ `${L("M136 134Q176 146 168 106","#b23a48",6)}<path d="M168 92l11 18h-22z" fill="#b23a48"/><path d="M68 60Q50 46 58 24Q66 42 86 48ZM132 60Q150 46 142 24Q134 42 114 48Z" fill="#f0dfc0"/>${L("M84 150v13M116 150v13","#b23a48",12)}<path d="M50 98C50 62 72 46 100 46S150 62 150 98 134 154 100 154 50 134 50 98Z" fill="#d9505f"/>${eyes(80,120,90,13)}${L("M80 116q20 18 40 0",I,4)}<path d="M88 121l4 9 5-6zM112 121l-4 9-5-6z" fill="#fff"/>${env(40,126)}${al(34,70)}`],
+["Ant","A scout from your ant colony. Carries back whatever it found, however big.",
+ `${L("M84 128L66 164M100 130L98 165M116 126L134 164","#4d2c22",6)}<ellipse cx="52" cy="112" rx="35" ry="26" fill="#7d4231"/>${L("M44 90q-9 22 0 44M60 88q-8 24 0 48","#5f3024",3)}<ellipse cx="100" cy="116" rx="20" ry="16" fill="#8f4d39"/><circle cx="142" cy="92" r="29" fill="#a35a43"/>${L("M132 66Q126 40 108 38M152 66Q160 40 178 42","#4d2c22",5)}${eyes(134,158,88,10)}${L("M142 108q7 5 13 0",I,3)}${env(96,84)}${al(66,58)}`]];
+g.innerHTML=C.map(c=>`<div><svg viewBox="0 0 200 180" role="img" aria-label="${c[0]}"><path d="M0 165h200v15H0z" fill="#c3cfc0"/><g class="b">${c[2]}</g></svg><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join("");
+[["q","Quiet"],["n","Has news"],["p","Trouble"]].forEach(([s,l])=>{const e=document.createElement("button");e.textContent=l;e.setAttribute("aria-pressed",s=="n");e.onclick=()=>{g.dataset.s=s;[...k.children].forEach(x=>x.setAttribute("aria-pressed",x==e))};k.append(e)});
+</script></body></html>
