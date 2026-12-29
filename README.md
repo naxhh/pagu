@@ -2,7 +2,11 @@
 
 > **Note:** this is a one-off export to share the code with some interested people. It is not a maintained project.
 
-A hermit crab that lives on your Windows desktop and brings news from the homelab.
+<img src="docs/pagu.png" width="560" alt="pagu in its three art styles: flat, pixel art and notebook doodle" />
+
+pagu is a hermit crab, named after [*Pagurus*](https://en.wikipedia.org/wiki/Pagurus), a genus of hermit crabs.
+The real ones live in empty sea snail shells. This one lives on your Windows desktop, with a server rack for a shell,
+and brings you news from the homelab.
 
 - [`app/`](app): the Windows desktop app.
 - [`server/`](server): the service that feeds it.
